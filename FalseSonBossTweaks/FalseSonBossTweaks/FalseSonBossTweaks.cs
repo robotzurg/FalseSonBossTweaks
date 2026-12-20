@@ -113,6 +113,8 @@ namespace FalseSonBossTweaks
             RoR2.Run.onRunStartGlobal += Run_onRunStartGlobal;
             RoR2.Run.onRunDestroyGlobal += Run_onRunDestroyGlobal;
 
+            ContentAddition.AddEntityState<DelayedState>(out _);
+
             //On.RoR2.TeleporterInteraction.Start += TeleporterInteraction_Start;
 
             //// IL Hooking
@@ -160,16 +162,26 @@ namespace FalseSonBossTweaks
         }
 
         // Custom DelayedState for delaying transitions
-        public class DelayedState(float delay, EntityState nextState) : EntityState
+        public class DelayedState : EntityState
         {
-            private readonly float delay = delay;
-            private readonly EntityState nextState = nextState;
+            private readonly float delay;
+            private readonly EntityState nextState;
 
-            public override void Update()
+            public DelayedState() : this(0f, null)
             {
-                base.Update();
+            }
 
-                if (base.fixedAge >= delay)
+            public DelayedState(float delay, EntityState nextState)
+            {
+                this.delay = delay;
+                this.nextState = nextState;
+            }
+
+            public override void FixedUpdate()
+            {
+                base.FixedUpdate();
+
+                if (base.isAuthority && base.fixedAge >= delay && nextState != null)
                 {
                     outer.SetNextState(nextState);
                 }
