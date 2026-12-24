@@ -93,13 +93,6 @@ namespace FalseSonBossTweaks
                 Log.Error("Could not patch meridianEventPhase2.endStateDelay");
             }
 
-            if (!meridianEventPhase2.TryModifyFieldValue(
-                nameof(EntityStates.MeridianEvent.Phase2.endStateDelayTimer),
-                3))
-            {
-                Log.Error("Could not patch meridianEventPhase2.endStateDelayTimer");
-            }
-
             On.EntityStates.FalseSonBoss.CorruptedPathsDash.GetNextStateAuthority += CorruptedPathsDash_GetNextStateAuthority;
             On.EntityStates.FalseSonBoss.LunarGazeHoldLeap.OnEnter += LunarGazeHoldLeap_OnEnter;
             On.EntityStates.PrimeMeridian.LunarGazeLaserEnd.OnEnter += LunarGazeLaserEnd_OnEnter;
